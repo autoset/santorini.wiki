@@ -1,6 +1,5 @@
 - 산토리니에 대해
   - [[산토리니 프레임워크 개발 배경|About ! Santorini-Framework]]
-
 - 시작하기
   - [[설치하기|Getting Started ! Install]]
   - [[설정하기|Getting Started ! Configuration]]
