@@ -3,6 +3,7 @@
 Santorini GitHub의 [Download Zip](https://github.com/autoset/santorini/archive/master.zip) 버튼을 눌러 ZIP 파일을 다운로드 합니다.
 
 그리고 웹 서버의 `DOCUMENT_ROOT`에 압축을 해제합니다.
+`servlet.php` 파일이 있는 폴더가 `DOCUMENT_ROOT`로 설정되어야 합니다.
 
 압축 해제한 파일 중에 `ddl_example.sql` 파일에 기술된 쿼리를 MySQL 서버에서 실행하여, `session 테이블`과 `user 테이블`을 생성합니다.
 
