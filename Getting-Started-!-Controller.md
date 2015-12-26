@@ -47,3 +47,37 @@ class SampleController extends Controller
 `/WEB-INF/php/` + `sample/index` + `.php`
 
 위 2가지 뷰 리졸버를 통해서도 처리되지 않은 경우에는 빈 값을 응답합니다.
+
+# PATH Variable
+
+URI에 `Path Variable`을 정의하고 획득해 사용할 수 있습니다. `Spring Framework`의 사용법과 다소 차이가 있으며, 이러한 방식의 사용은 `폐지(deprecated)`되고 개선될 예정입니다.
+
+```PHP
+<?php
+
+namespace example\front\home\controller;
+
+use org\autoset\santorini\Controller;
+
+use org\autoset\santorini\http\HttpServletRequest;
+use org\autoset\santorini\http\HttpServletResponse;
+
+class SampleController extends Controller
+{
+	/**
+	 * @RequestMapping(value='/user/(\d+)')
+	 */
+	public function detail(HttpServletRequest $req, HttpServletResponse $res)
+	{
+		$userNo = $this->getPathVar(0);
+
+		return "user/detail";
+	}
+}
+```
+
+`@RequestMapping`의 `value` 속성에 정의하는 경로에 정규식를 사용할 수 있으며, 매칭(matching)되는 순서 값을 메서드에서 획득할 수 있습니다.
+
+`$this->getPathVar(배열 인덱스)` 메서드를 통해 매칭된 값을 획득할 수 있습니다.
+
+위의 예제는 `http://~~~/user/100`과 같이 숫자로 매칭되는 경우, 호출되며 `user/detail`을 처리할 수 있는 뷰 리졸버에 의해 응답 처리됩니다.
