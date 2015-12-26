@@ -52,3 +52,42 @@ class SampleController extends Controller
 		$email = $this->getRequestParam('email', false, 'your-email@example.com');
 ```
 
+# multipart/form-data 파일 처리
+
+`multipart/form-data` 방식으로 전송되는 파일 데이터는 `$this->getRequestParam()` 메서드를 통해 획득할 수 있으며, `MultipartFile` 클래스의 인스턴스가 리턴됩니다.
+
+`MultipartFile` 클래스는 `Spring Framework`의 `MultipartFile` 클래스와 동일한 인터페이스를 제공합니다.
+
+```PHP
+<?php
+
+namespace example\front\home\controller;
+
+use org\autoset\santorini\Controller;
+
+use org\autoset\santorini\util\ModelMap;
+
+use org\autoset\santorini\http\HttpServletRequest;
+use org\autoset\santorini\http\HttpServletResponse;
+use org\autoset\santorini\http\MultipartFile;
+
+class SampleController extends Controller
+{
+
+	/**
+	 * @RequestMapping(value='/sample/index')
+	 */
+	public function index(HttpServletRequest $req, HttpServletResponse $res)
+	{
+		// 파라미터 획득
+		$imageFile = $this->getRequestParam('imageFile'); // new MultipartFile($_FILES['imageFile']);
+
+		if ($imageFile->isEmpty())
+		{
+			$imageFile->transferTo('/var/www/uploadedFile/'.$imageFile->getOriginalFilename());
+		}
+
+		return "sample/index";
+	}
+}
+```
