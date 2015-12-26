@@ -82,7 +82,7 @@ class SampleController extends Controller
 		// 파라미터 획득
 		$imageFile = $this->getRequestParam('imageFile'); // new MultipartFile($_FILES['imageFile']);
 
-		if ($imageFile->isEmpty())
+		if (!$imageFile->isEmpty())
 		{
 			$imageFile->transferTo('/var/www/uploadedFile/'.$imageFile->getOriginalFilename());
 		}
