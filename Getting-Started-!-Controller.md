@@ -128,11 +128,11 @@ use org\autoset\santorini\http\HttpServletResponse;
 class SampleController extends Controller
 {
 	/**
-	 * @RequestMapping(value='/user/{$userNo}', method='GET')
+	 * @RequestMapping(value='/user/{userNo}', method='GET')
 	 */
 	public function detail(HttpServletRequest $req, HttpServletResponse $res)
 	{
-		$userNo = $this->getPathVar('$userNo');
+		$userNo = $this->getPathVar('userNo');
 
 		return "user/detail";
 	}
